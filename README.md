@@ -91,34 +91,3 @@ roslaunch super_lio Livox_mid360.launch
 ```bash
 roslaunch super_lio relocation.launch
 ```
-
-## Datasets
-<p align="center">
-  <img src="docs/datasets_compressed.png" width="95%">
-</p>
-
-Super-LIO is evaluated on multiple real-world datasets covering diverse environments,
-including indoor, outdoor, and large-scale scenes.
-
-> **TODO**: Dataset download links and detailed descriptions will be provided in the future.
-
-
----
-
-## Publications
-
-If your like our projects, please cite us and support us with a star 🌟.
-We kindly recommend to cite [our paper](https://ieeexplore.ieee.org/document/11347459) if you find this library useful:
-
-```latex
-@article{wang2026superlio,
-  title   = {Super-LIO: A Robust and Efficient LiDAR-Inertial Odometry System with a Compact Mapping Strategy},
-  author  = {Wang, Liansheng and Zhang, Xinke and Li, Chenhui and He, Dongjiao and Pan, Yihan and Yi, Jianjun},
-  journal = {IEEE Robotics and Automation Letters},
-  year    = {2026},
-  volume  = {11},
-  number  = {3},
-  pages   = {2666--2673},
-  doi     = {10.1109/LRA.2026.3653372}
-}
-```
