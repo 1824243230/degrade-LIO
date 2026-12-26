@@ -1,0 +1,11 @@
+<launch>
+  <arg name="params_file" default="$(find super_lio)/config/NTU.yaml"/>
+  <arg name="rviz" default="true"/>
+
+  <node pkg="super_lio" type="super_lio_node" name="super_lio_node"
+        output="screen" clear_params="true">
+    <rosparam command="load" file="$(arg params_file)"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="super_lio_rviz"
+        args="-d $(find super_lio)/rviz/lio.rviz"/>
+</launch>

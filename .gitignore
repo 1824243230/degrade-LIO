@@ -1,0 +1,22 @@
+.vscode
+build
+devel
+log
+install
+./logs
+.catkin_workspace
+.catkin_tools
+src/CMakeLists.txt
+
+# Optional independent reference checkouts, excluded from the ROS 1 build.
+/references/VINA-SLAM/
+/references/SC_PGO/
+
+# Local sensor recordings and reference data
+/dataset/
+/SubT_MRS_Hawkins_Long_Corridor_RC/
+*.bag
+*.bag.active
+/.deps/
+*.lioframes
+__pycache__/

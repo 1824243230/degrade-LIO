@@ -1,0 +1,34 @@
+# Distances in m, angles in degrees, times in seconds unless specified.
+keyframe_m: 1.0
+keyframe_deg: 20.0
+keyframe_s: 4.0
+scan_context:
+  top_k: 5
+  max_distance: 0.45
+  max_radius: 30.0
+  exclude_seconds: 30.0
+search_radius_m: 8.0
+submap_half_width: 1
+attempts_per_frame: 2
+registration:
+  kiss_voxel: 0.30
+  min_kiss_inliers: 6
+  voxel_size: 0.20
+  verification_radius: 0.35
+  min_overlap: 0.45
+  max_rmse: 0.18
+  weak_ratio: 0.01
+  adaptive: true
+  sigma_translation: 0.08
+  sigma_rotation: 0.02  # rad
+max_pair_m: 3.0
+innovation_m: 2.0
+innovation_deg: 15.0
+confirmation_frames: 7
+confirm_m: 0.45
+confirm_deg: 5.0
+spacing_m: 5.0
+graph:
+  odom_translation_sigma: 0.025
+  odom_rotation_sigma: 0.002  # rad
+  huber: 3.0

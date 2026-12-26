@@ -1,0 +1,22 @@
+<launch>
+  <arg name="frontend" default="true"/>
+  <arg name="params_file" default="$(find super_lio)/config/Hawkins.yaml"/>
+  <arg name="rviz" default="false"/>
+  <arg name="config_file" default="$(find super_lio)/config/loop.yaml"/>
+  <arg name="input_topic" default="/lio/body/cloud_pose"/>
+  <arg name="output_dir" default=""/>
+  <arg name="save_map" default="false"/>
+
+  <node pkg="super_lio" type="sc_pgo_node" name="sc_pgo_node" clear_params="true" output="screen">
+    <env name="OMP_NUM_THREADS" value="1"/>
+    <param name="config_file" type="str" value="$(arg config_file)"/>
+    <param name="input_topic" type="str" value="$(arg input_topic)"/>
+    <param name="output_dir" type="str" value="$(arg output_dir)"/>
+    <param name="save_map" type="bool" value="$(arg save_map)"/>
+  </node>
+
+  <include if="$(arg frontend)" file="$(find super_lio)/launch/Hawkins.launch">
+    <arg name="params_file" value="$(arg params_file)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+  </include>
+</launch>

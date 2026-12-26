@@ -1,0 +1,72 @@
+# Decoded Hawkins RC2, VLP-16 (float time in seconds) and Epson IMU (m/s^2, rad/s).
+lio:
+  ros:
+    lidar_topic: "/velodyne_points"
+    imu_topic: "/imu/data"
+
+  sensor:
+    lidar_type: 3
+    blind: 0.6
+    maxrange: 150.0
+    filter_rate: 3
+    enable_downsample: true
+    voxel_fliter_size: 0.5
+    gravity_norm: 9.7946
+    imu_na: 0.1
+    imu_ng: 0.1
+    imu_nba: 0.0001
+    imu_nbg: 0.0001
+
+  extrinsic:
+    # T_IL, translation then column-major rotation.
+    lidar_imu: [0.08, 0.029, 0.03,
+                0.999991859723, 0.000519624185, -0.004001309504,
+                -0.000516138108, 0.999999486419, 0.000872217416,
+                0.004001760674, -0.000870145088, 0.999991614344]
+    odom_robo: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+  hash_map:
+    hash_capacity: 1000000
+    vox_resolution: 0.5
+
+  kf:
+    kf_max_iterations: 4
+    kf_align_gravity: true
+    kf_quit_eps: 0.001
+
+  frontend:
+    stationary_init: true
+    stationary_duration: 1.0
+    stationary_gyro_max: 0.05
+    stationary_acc_std: 0.10
+    interpolate_scan_end: true
+    pcl_aligned_closest: true
+    adaptive_support: true
+    min_plane_spread_ratio: 0.05
+    selective_reassoc: true
+    # Project LiDAR range and angular noise onto the matched plane.
+    # Leave the old grazing-angle penalty off to avoid stacking both models.
+    grazing_noise_m: 0.0
+    range_std_m: 0.02
+    beam_std_deg: 0.05
+    # One tangent-space normal observation per accepted scan voxel.
+    normal_weight: 0.1
+    normal_voxel_size_m: 1.0
+    corridor_mode: "monitor"
+    corridor_tau_s: 11.0
+
+  backend:
+    # Translation correction increment per metre of local travel. Zero disables the bound.
+    max_correction_per_meter: 0.035
+
+  output:
+    map: true
+    dense: false
+    pub_step: 1
+
+  map:
+    save_map: false
+    save_map_dir: "map"
+    map_name: "hawkins.pcd"
+    ds_size: 0.15
+    save_interval: -1
